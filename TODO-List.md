@@ -1,10 +1,10 @@
-# ACP 
+# ACP - Admin Control Panel
 ## Obecná nastavení
 
 ### Social Media Settigns
 * Vytvořit náhled na základě změn v nastavení. ( Nyní náhled ikon funguje až po uložení a po znovunačtení stránky v ACP)
 
-# Pluginy 
+## Pluginy 
 
 ## Social Buttons
 * Změnit grafickou podobu ikon
