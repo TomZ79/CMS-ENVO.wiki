@@ -6,6 +6,12 @@
 
 ## Pluginy 
 
+## Register Form
+Moc nechápu funkcionalitu tohoto pluginu. Nutné prozkoumat
+
+Při předběžném prozkoumání se mi nelíbí:
+1. Po aktivaci pluginu, lze zobrazit stránku pro registraci a přihlášení tím, že vytvoříme stránku bez obsahu a v nastavení stránky ' Grid ' aktivujeme zobrazení Registračního Formuláře. 
+
 ## Social Buttons
 * Změnit grafickou podobu ikon
 * Vytvořit aktivaci ikon pomocí `radio button`
