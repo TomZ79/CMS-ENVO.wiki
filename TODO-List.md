@@ -7,7 +7,6 @@
 ### Údržba
 Bylo by vhodné změnit celý systém pro update systému. S použitými php scripty nelze mazat složky a soubory, které nejsou potřebné.
 
-
 ## Pluginy 
 
 ### Register Form
@@ -20,3 +19,10 @@ Při předběžném prozkoumání se mi nelíbí:
 * Změnit grafickou podobu ikon
 * Vytvořit aktivaci ikon pomocí `radio button`
   - nyní se aktivuje zobrazení ikon v nastavení pomocí zadání URL k jednotlivé ikoně.
+
+### XML SEO Sitemap
+Propracovat generování odkazů do sitemap.xml. V současné době se do souboru generují i následující odkazy:
+* 404 - pokud vytvoříme vlastní stránku 404 a použijeme ji v nastavení sítě, tak tato stránka je viditelná v sitemap.xml. V sitemap.xml není viditelný základní soubor pro 404 tj. 404.php v dané šabloně. 
+* v sitemap.xml jsou odkazy na stránky jednotlivých pluginů i přesto, že je plugin aktivní pouze například pro skupinu administrátor. V podstatě by měly být odkazy dostupné v sitemap.xml jen pro skupinu guest
+
+Vzhledem k tomu, že zatím nevím univerzální systém jak označit vytvořené stránky, aby se nezobrazovali v sitemap.xml, napadá mě že by šlo přidat nové nastavní ke stránce pro zobrazení v sitemap.xml
