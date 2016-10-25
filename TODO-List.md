@@ -26,3 +26,8 @@ Propracovat generování odkazů do sitemap.xml. V současné době se do soubor
 * v sitemap.xml jsou odkazy na stránky jednotlivých pluginů i přesto, že je plugin aktivní pouze například pro skupinu administrátor. V podstatě by měly být odkazy dostupné v sitemap.xml jen pro skupinu guest
 
 Vzhledem k tomu, že zatím nevím univerzální systém jak označit vytvořené stránky, aby se nezobrazovali v sitemap.xml, napadá mě že by šlo přidat nové nastavní ke stránce pro zobrazení v sitemap.xml
+
+
+# Tamplate ( Šablony )
+### Tisk
+Doplnit css style pro tisk. 
