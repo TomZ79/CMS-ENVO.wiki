@@ -20,6 +20,17 @@ Při předběžném prozkoumání se mi nelíbí:
 * Vytvořit aktivaci ikon pomocí `radio button`
   - nyní se aktivuje zobrazení ikon v nastavení pomocí zadání URL k jednotlivé ikoně.
 
+### Register Form
+**Přidat nové funkce**
+* Nyní lze odesílat maily pouze pro vybrané skupiny. Vytvořit odesílání mailu pro jednotlivé uživatele.
+* Bylo by zajímavé vytvořit Drag & drop email builder pro tvorbu mailových šablon
+* Vytvořit editaci jednotlivých mailových šablon
+* Přidat aumatické odesílání mailů podle dne a času
+
+**Vylepšení**
+* Zlepšit statistiku odesílání mailů. Nyní je statistika velmi obecná.
+* Rozšířit zkrácené kódy
+
 ### XML SEO Sitemap
 Propracovat generování odkazů do sitemap.xml. V současné době se do souboru generují i následující odkazy:
 * 404 - pokud vytvoříme vlastní stránku 404 a použijeme ji v nastavení sítě, tak tato stránka je viditelná v sitemap.xml. V sitemap.xml není viditelný základní soubor pro 404 tj. 404.php v dané šabloně. 
