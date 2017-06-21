@@ -1,3 +1,8 @@
+## O CMS
+Administrační rozhraní využívá šablonu Pages Template.
+Je psáno v PHP s využitím MySQL a Jquery.
+Spojení do DB není přes PDO.
+
 ## INSTALACE CMS
 Nahrát na FTP a instalačního průvodce spustit na adrese www.domena.cz/install/install.php
 
