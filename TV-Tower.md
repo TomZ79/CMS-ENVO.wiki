@@ -7,11 +7,11 @@ Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce s
 
 - **tv_tower** _(hlavní složka pluginu)_
    - **admin** _(administrace pluginu)_
-      - **ajax**  _(soubory při volání ajax)_
-      - **include** _(vložené soubory přes php funkci `include` , `include_once` , `require` , `require_once`)_
-      - **js** _(jquery a javascripty)_
-      - **lang**  _(jazykové soubory)_
-      - **template**  _(šablony)_
+      - **ajax**  _(admin - soubory při volání ajax)_
+      - **include** _(admin - vložené soubory přes php funkci `include` , `include_once` , `require` , `require_once`)_
+      - **js** _(admin - jquery a javascripty)_
+      - **lang**  _(admin - jazykové soubory)_
+      - **template**  _(admin - šablony)_
 
       tvtower.php _(admin - hlavní php soubor)_
 
@@ -21,7 +21,7 @@ Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce s
 
        selectchannel2.php _(načtení vybraných kanálů ze `select` a výstup do tabulky)_
 
-   - **assets**  _(složka pro frontend)_
+   - **assets**  _(frontend složka)_
       - **css** _(css styly)_ 
 
           style.css _(css použité ve frontend výstupu)_
@@ -33,9 +33,9 @@ Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce s
 
    - **help**  _(administrace - nápověda pluginu)_
 
-       help_cs.ini _(čeština)_
+       help_cs.ini _(admin - čeština)_
 
-       help_en.ini _(angličtina)_
+       help_en.ini _(admin - angličtina)_
 
    - **lang**  _(frontend - jazykové soubory)_
 
