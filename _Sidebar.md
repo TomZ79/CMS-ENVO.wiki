@@ -1,2 +1,2 @@
-* [](Home)
-* [%C3%9Avod-do-CMS](Úvod do CMS)
+* [Home](Home)
+* [Úvod-do-CMS](Úvod do CMS)
