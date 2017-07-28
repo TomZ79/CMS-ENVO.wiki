@@ -22,7 +22,7 @@ Po základním zápisu dat do tabulek se spouští vytvoření tabulek a zápis�
 ## ODINSTALACE PLUGINU
 
 ## SLOŽKY A SOUBORY PLUGINU
-Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce se nachází soubory jak pro administraci pluginu tak i pro 'frontend' výstup.
+Hlavní složka pluginu se nachází v [**/plugins/tv_tower**](https://github.com/BluesatKV/CMS-ENVO/tree/master/plugins/tv_tower). V této složce se nachází soubory jak pro administraci pluginu tak i pro 'frontend' výstup.
 
 - **tv_tower** _(hlavní složka pluginu)_
    - **admin** _(administrace pluginu)_
