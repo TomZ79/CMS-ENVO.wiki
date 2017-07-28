@@ -55,6 +55,87 @@ Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce s
 
    update.php _(admin - update pluginu)_
 
-## BLOKOVÉ SCHÉMA FUNKCE PLUGINU
+## FUNKCE PLUGINU - ADMINISTRACE 
 
-![TEXT](https://www.bluesat.cz/_files/bluesat/logo-bluesat.png)
+Zpracování je na základě parsování URL adresy a následného zpracování přes `case`
+
+1. CMS parsuje url adresu a jednotlivé hodnoty uloží do proměných `$page, $page1, $page2, $page3, $page4, $page5, $page6`
+2. Na základě hodnoty v proměných dochází ke zpracování. Hlavní soubor pro zpracování je 'tv_tower/admin/tvtower.php'
+
+**Příklad**
+
+URL: index.php?p=tv-tower&amp;sp=tvprogram
+
+Parsování: `$page = tv-tower` , `$page1 = tvprogram`
+
+Soubor pro zpracování: tv_tower/admin/tvtower.php
+
+Case 'tvprogram':
+
+```
+// EN: Getting all the data about programs of the TV Channel
+// CZ: Získání všech dat o programech televizního kanálu vysílače
+$JAK_TVPROGRAM_ALL = envo_get_tvprogram('', $envotable2);
+
+// EN: Getting the data about the TV Tower
+// CZ: Získání dat o televizním vysílači
+$JAK_TVTOWER_ALL = envo_get_tvtower_info($envotable1);
+
+// EN: Getting the data about the channels of TV Tower
+// CZ: Získání dat o kanálech televizního vysílače
+$JAK_TVCHANNEL_ALL = envo_get_tvchannel_info($envotable);
+
+// EN: Title and Description
+// CZ: Titulek a Popis
+$SECTION_TITLE = $tltt["tt_sec_title"]["ttt7"];
+$SECTION_DESC  = $tltt["tt_sec_desc"]["ttd7"];
+
+// EN: Load the php template
+// CZ: Načtení php template (šablony)
+$plugin_template = 'plugins/tv_tower/admin/template/tt_program.php';
+```
+
+## FUNKCE PLUGINU - FRONTEND
+
+Zpracování je na základě parsování URL adresy a následného zpracování přes `case`
+
+1. CMS parsuje url adresu a jednotlivé hodnoty uloží do proměných `$page, $page1, $page2, $page3, $page4, $page5, $page6`
+2. Na základě hodnoty v proměných dochází ke zpracování. Hlavní soubor pro zpracování je 'tv_tower/tvtower.php'
+
+**Příklad**
+
+URL: index.php?p=tv-tower&amp;sp=wizard NEBO /tv-tower/wizard
+
+Parsování: `$page = tv-tower` , `$page1 = wizard`
+
+Soubor pro zpracování: tv_tower/tvtower.php
+
+Case 'wizard':
+
+```
+// WIZARD
+
+// EN: Set data for the frontend page - Title and other ...
+// CZ: Nastavení dat pro frontend stránku - Titulek a další ...
+$PAGE_TITLE = $JAK_SETTING_VAL["tvtowerwizardtitle"];
+
+// EN: Load the php template
+// CZ: Načtení php template (šablony)
+$pluginbasic_template = 'plugins/tv_tower/template/tvtower_wizard.php';
+$pluginsite_template  = 'template/' . ENVO_TEMPLATE . '/plugintemplate/tv_tower/tvtower_wizard.php';
+
+if (file_exists($pluginsite_template)) {
+$plugin_template = $pluginsite_template;
+} else {
+$plugin_template = $pluginbasic_template;
+}
+```
+
+Fronted výstup používá i načtení hodnot do proměných pro všechny stránky. Sekce je označena 
+
+```
+// -------- DATA FOR ALL FRONTEND PAGES --------
+// -------- DATA PRO VŠECHNY FRONTEND STRÁNKY --------
+```
+
+Takže stránka 'wizard' získává data jak pro všechny stránky tak i z `case`
