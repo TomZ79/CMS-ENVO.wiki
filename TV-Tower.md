@@ -10,5 +10,34 @@ Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce s
    - **ajax**  _(frontend - soubory při volání ajax)_
    - **assets**  _(složka pro frontend)_
       - **css** _(css styly)_ 
+
+          style.css _(css použité ve frontend výstupu)_
+
       - **img** _(obecné obrázky)_ 
       - **js** _(jquery a javascripty)_
+
+          script.js _(scripty použité ve frontend výstupu)_
+
+   - **help**  _(administrace - nápověda pluginu)_
+
+       help_cs.ini _(čeština)_
+
+       help_en.ini _(angličtina)_
+
+   - **lang**  _(frontend - jazykové soubory)_
+
+       cs.ini _(čeština)_
+
+       en.ini _(angličtina)_
+
+   - **template**  _(frontend - šablony pro plugin)_
+
+   function.php _(frontend - php funkce)_
+
+   install.php _(admin - instalace pluginu)_
+
+   tvtower.php _(frontend - hlavní php soubor)_
+
+   uninstall.php _(admin - odinstalace pluginu)_
+
+   update.php _(admin - update pluginu)_
