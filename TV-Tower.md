@@ -8,6 +8,11 @@ Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce s
 - **tv_tower** _(hlavní složka pluginu)_
    - **admin** _(administrace pluginu)_
    - **ajax**  _(frontend - soubory při volání ajax)_
+
+       selectchannel.php _(načtení dat pro `select` při výběru vysílačů v průvodci 'wizard')_
+
+       selectchannel2.php _(načtení vybraných kanálů ze `select` a výstup do tabulky)_
+
    - **assets**  _(složka pro frontend)_
       - **css** _(css styly)_ 
 
