@@ -1,14 +1,16 @@
 ## O Pluginu
-Plugin umožňuje vkládat vysílače, kanály vysílačů a programy kanálů do databáze a následně vytvořit frontend výstup do webové sítě. 
+Plugin umožňuje vkládat vysílače, kanály vysílačů a programy kanálů do databáze a následně vytvořit frontend výstup do webové sítě. Plugin má jak administrační rozhraní tak i frontend výstup.
 
 ## INSTALACE PLUGINU
+Po instalaci pluginu není plugin dostupný ve frontend rozhraní pro žádnou uživatelskou skupinu ani pro superadministrátora. Přístup k pluginu musíme nastavit pro každou uživatelskou skupinu.
+
 Instalaci pluginu zajišťuje soubor [_tv_tower/install.php_](https://github.com/BluesatKV/CMS-ENVO/blob/master/plugins/tv_tower/install.php).
 
 V rámci instalace pluginu se nejdříve zapíší základní data o pluginu do tabulky `DB_PREFIX . plugins` , `DB_PREFIX . pluginhooks` , `DB_PREFIX . setting` , `DB_PREFIX . usergroup` a pokud vytváříme kategorii v pluginu tak i do tabulky  `DB_PREFIX . categories`
 
 **Popis zadávaných dat o pluginu do tabulek**
 
-1. `DB_PREFIX . plugins`
+**1. `DB_PREFIX . plugins`**
 
 Zdrojový kód:
 
@@ -21,7 +23,6 @@ $JAK_PROVED = 1;
 $checkp = 1;
 }", "../plugins/tv_tower/admin/template/tt_nav.php", "tvtower", "uninstall.php", "1.0", NOW())');
 ```
-
 
 Rozbor zdrojového kódu:
 
@@ -52,6 +53,22 @@ Rozbor zdrojového kódu:
 `pluginversion = 1.0` - verze pluginu
 
 `time = NOW()` - čas instalace pluginu
+
+**2. `DB_PREFIX . pluginhooks`**
+
+Do této tabulky zapisujeme data o tzv. hooky pro tento plugin
+
+**3. `DB_PREFIX . setting`**
+
+Do této tabulky zapisujeme data o nastavení pluginu
+
+**4. `DB_PREFIX . usergroup`**
+
+V této tabulce vytvoříme sloupec `tvtower`. Do tohoto sloupce zapisujeme hodnotu `0 OR 1` , která nám určuje která uživatelská skupina má přístup k tomuto pluginu.
+
+**5. `DB_PREFIX . categories`**
+
+Do této tabulky zapisujeme data o vytvoření kategorie k pluginu. Kategorie má sloupec `pluginid`. Pokud má kategorie svoje ID pluginu tak pokud je `id > 0` tak indexová stránka toto ID načte a na základě tohoto ID přečte `phpcode` pluginu v tabulce `DB_PREFIX . plugins` a spustí php soubor pro zpracování frontend dat.
 
 Po základním zápisu dat do tabulek se spouští vytvoření tabulek a zápisů dat do tabulek, které potřebujeme pro práci s tímto pluginem.
 
