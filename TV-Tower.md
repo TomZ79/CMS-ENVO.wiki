@@ -8,6 +8,8 @@ Instalaci pluginu zajišťuje soubor [_tv_tower/install.php_](https://github.com
 
 V rámci instalace pluginu se nejdříve zapíší základní data o pluginu do tabulky `DB_PREFIX . plugins` , `DB_PREFIX . pluginhooks` , `DB_PREFIX . setting` , `DB_PREFIX . usergroup` a pokud vytváříme kategorii v pluginu tak i do tabulky  `DB_PREFIX . categories`
 
+***
+
 **Popis zadávaných dat o pluginu do tabulek**
 
 **1. `DB_PREFIX . plugins`**
@@ -69,6 +71,8 @@ V této tabulce vytvoříme sloupec `tvtower`. Do tohoto sloupce zapisujeme hodn
 **5. `DB_PREFIX . categories`**
 
 Do této tabulky zapisujeme data o vytvoření kategorie k pluginu. Kategorie má sloupec `pluginid`. Pokud má kategorie svoje ID pluginu tak pokud je `id > 0` tak indexová stránka toto ID načte a na základě tohoto ID přečte `phpcode` pluginu v tabulce `DB_PREFIX . plugins` a spustí php soubor pro zpracování frontend dat.
+
+***
 
 Po základním zápisu dat do tabulek se spouští vytvoření tabulek a zápisů dat do tabulek, které potřebujeme pro práci s tímto pluginem.
 
