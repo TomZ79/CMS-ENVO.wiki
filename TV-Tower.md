@@ -1,6 +1,25 @@
 ## O Pluginu
+Plugin umožňuje vkládat vysílače, kanály vysílačů a programy kanálů do databáze a následně vytvořit frontend výstup do webové sítě. 
 
 ## INSTALACE PLUGINU
+Instalaci pluginu zajišťuje soubor '_tv_tower/install.php_'.
+
+V rámci instalace pluginu se nejdříve zapíší základní data o pluginu do tabulky `DB_PREFIX . plugins` , `DB_PREFIX . pluginhooks` , `DB_PREFIX . setting` , `DB_PREFIX . usergroup` a pokud vytváříme kategorii v pluginu tak i do tabulky  `DB_PREFIX . categories`
+
+Po základním zápisu dat do tabulek se spouští vytvoření tabulek a zápisů dat do tabulek, které potřebujeme pro práci s tímto pluginem.
+
+**Popis tabulek**
+
+* `DB_PREFIX . tvtowertvtower`  - tabulka pro zápis vysílačů
+* `DB_PREFIX . tvtowertvchannel`  - tabulka pro zápis kanálů
+* `DB_PREFIX . tvtowertvprogram`  - tabulka pro zápis programů
+* `DB_PREFIX . tvtowersidtv`  - tabulka pro zápis SID televizních programů
+* `DB_PREFIX . tvtowersidr`  - tabulka pro zápis SID rozhlasových programů
+* `DB_PREFIX . tvtowersids`  - tabulka pro zápis SID ostatních služeb
+* `DB_PREFIX . tvtoweronid`  - tabulka pro zápis ONID original network id
+* `DB_PREFIX . tvtowernid`  - tabulka pro zápis NID network id
+
+## ODINSTALACE PLUGINU
 
 ## SLOŽKY A SOUBORY PLUGINU
 Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce se nachází soubory jak pro administraci pluginu tak i pro 'frontend' výstup.
@@ -60,7 +79,7 @@ Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce s
 Zpracování je na základě parsování URL adresy a následného zpracování přes `case`
 
 1. CMS parsuje url adresu a jednotlivé hodnoty uloží do proměných `$page, $page1, $page2, $page3, $page4, $page5, $page6`
-2. Na základě hodnoty v proměných dochází ke zpracování. Hlavní soubor pro zpracování je 'tv_tower/admin/tvtower.php'
+2. Na základě hodnoty v proměných dochází ke zpracování. Hlavní soubor pro zpracování je '_tv_tower/admin/tvtower.php_'
 
 **Příklad**
 
@@ -68,7 +87,7 @@ URL: index.php?p=tv-tower&amp;sp=tvprogram
 
 Parsování: `$page = tv-tower` , `$page1 = tvprogram`
 
-Soubor pro zpracování: tv_tower/admin/tvtower.php
+Soubor pro zpracování: _tv_tower/admin/tvtower.php_
 
 Case 'tvprogram':
 
@@ -100,7 +119,7 @@ $plugin_template = 'plugins/tv_tower/admin/template/tt_program.php';
 Zpracování je na základě parsování URL adresy a následného zpracování přes `case`
 
 1. CMS parsuje url adresu a jednotlivé hodnoty uloží do proměných `$page, $page1, $page2, $page3, $page4, $page5, $page6`
-2. Na základě hodnoty v proměných dochází ke zpracování. Hlavní soubor pro zpracování je 'tv_tower/tvtower.php'
+2. Na základě hodnoty v proměných dochází ke zpracování. Hlavní soubor pro zpracování je '_tv_tower/tvtower.php_'
 
 **Příklad**
 
@@ -108,7 +127,7 @@ URL: index.php?p=tv-tower&amp;sp=wizard NEBO /tv-tower/wizard
 
 Parsování: `$page = tv-tower` , `$page1 = wizard`
 
-Soubor pro zpracování: tv_tower/tvtower.php
+Soubor pro zpracování: _tv_tower/tvtower.php_
 
 Case 'wizard':
 
