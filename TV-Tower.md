@@ -54,3 +54,6 @@ Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce s
    uninstall.php _(admin - odinstalace pluginu)_
 
    update.php _(admin - update pluginu)_
+
+## BLOKOVÉ SCHÉMA FUNKCE PLUGINU
+
