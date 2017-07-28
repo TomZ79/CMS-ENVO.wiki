@@ -57,3 +57,4 @@ Hlavní složka pluginu se nachází v **/plugins/tv_tower** . V této složce s
 
 ## BLOKOVÉ SCHÉMA FUNKCE PLUGINU
 
+![TEXT](https://www.bluesat.cz/_files/bluesat/logo-bluesat.png)
