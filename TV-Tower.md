@@ -2,13 +2,60 @@
 Plugin umožňuje vkládat vysílače, kanály vysílačů a programy kanálů do databáze a následně vytvořit frontend výstup do webové sítě. 
 
 ## INSTALACE PLUGINU
-Instalaci pluginu zajišťuje soubor '_tv_tower/install.php_'.
+Instalaci pluginu zajišťuje soubor [_tv_tower/install.php_](https://github.com/BluesatKV/CMS-ENVO/blob/master/plugins/tv_tower/install.php).
 
 V rámci instalace pluginu se nejdříve zapíší základní data o pluginu do tabulky `DB_PREFIX . plugins` , `DB_PREFIX . pluginhooks` , `DB_PREFIX . setting` , `DB_PREFIX . usergroup` a pokud vytváříme kategorii v pluginu tak i do tabulky  `DB_PREFIX . categories`
 
+**Popis zadávaných dat o pluginu do tabulek**
+
+1. `DB_PREFIX . plugins`
+
+Zdrojový kód:
+
+```
+// EN: Insert data to table 'plugins' about this plugin
+// CZ: Zápis dat do tabulky 'plugins' o tomto pluginu
+$jakdb->query('INSERT INTO ' . DB_PREFIX . 'plugins (`id`, `name`, `description`, `active`, `access`, `pluginorder`, `pluginpath`, `phpcode`, `phpcodeadmin`, `sidenavhtml`, `usergroup`, `uninstallfile`, `pluginversion`, `time`) VALUES (NULL, "Tv_tower", "TV Tower", 1, ' . JAK_USERID . ', 1, "tv_tower", "require_once APP_PATH.\'plugins/tv_tower/tvtower.php\';", "if ($page == \'tv-tower\') {
+require_once APP_PATH.\'plugins/tv_tower/admin/tvtower.php\';
+$JAK_PROVED = 1;
+$checkp = 1;
+}", "../plugins/tv_tower/admin/template/tt_nav.php", "tvtower", "uninstall.php", "1.0", NOW())');
+```
+
+
+Rozbor zdrojového kódu:
+
+`id   = automaticky generováno databází` - ID pluginu
+
+`name = Tv_tower` - Jméno pluginu
+
+`description = TV Tower` - Popis pluginu
+
+`active`
+
+`access`
+
+`pluginorder`
+
+`pluginpath = tv_tower` - složka pluginu ve složce '_plugins_'
+
+`phpcode = require_once APP_PATH.'plugins/tv_tower/tvtower.php';` - php soubor, který zpracovává data pro frontend
+
+`phpcodeadmin = if ($page == 'tv-tower') {require_once APP_PATH.'plugins/tv_tower/admin/tvtower.php'; $JAK_PROVED = 1; $checkp = 1;}"` - php soubor, který zpracovává data pro administrační rozhraní
+
+`sidenavhtml = ../plugins/tv_tower/admin/template/tt_nav.php` - php soubor s navigačním menu pro administrační rozhraní
+
+`usergroup = tvtower`
+
+`uninstallfile = uninstall.php` - odinstalační soubor
+
+`pluginversion = 1.0` - verze pluginu
+
+`time = NOW()` - čas instalace pluginu
+
 Po základním zápisu dat do tabulek se spouští vytvoření tabulek a zápisů dat do tabulek, které potřebujeme pro práci s tímto pluginem.
 
-**Popis tabulek**
+**Popis vytvořených tabulek při instalaci pluginu**
 
 * `DB_PREFIX . tvtowertvtower`  - tabulka pro zápis vysílačů
 * `DB_PREFIX . tvtowertvchannel`  - tabulka pro zápis kanálů
@@ -20,6 +67,7 @@ Po základním zápisu dat do tabulek se spouští vytvoření tabulek a zápis�
 * `DB_PREFIX . tvtowernid`  - tabulka pro zápis NID network id
 
 ## ODINSTALACE PLUGINU
+Odinstalaci pluginu zajišťuje soubor [_tv_tower/uninstall.php_](https://github.com/BluesatKV/CMS-ENVO/blob/master/plugins/tv_tower/uninstall.php).
 
 ## SLOŽKY A SOUBORY PLUGINU
 Hlavní složka pluginu se nachází v [**/plugins/tv_tower**](https://github.com/BluesatKV/CMS-ENVO/tree/master/plugins/tv_tower). V této složce se nachází soubory jak pro administraci pluginu tak i pro 'frontend' výstup.
@@ -79,7 +127,7 @@ Hlavní složka pluginu se nachází v [**/plugins/tv_tower**](https://github.co
 Zpracování je na základě parsování URL adresy a následného zpracování přes `case`
 
 1. CMS parsuje url adresu a jednotlivé hodnoty uloží do proměných `$page, $page1, $page2, $page3, $page4, $page5, $page6`
-2. Na základě hodnoty v proměných dochází ke zpracování. Hlavní soubor pro zpracování je '_tv_tower/admin/tvtower.php_'
+2. Na základě hodnoty v proměných dochází ke zpracování. Hlavní soubor pro zpracování je [_tv_tower/admin/tvtower.php_](https://github.com/BluesatKV/CMS-ENVO/blob/master/plugins/tv_tower/admin/tvtower.php)
 
 **Příklad**
 
@@ -87,7 +135,7 @@ URL: index.php?p=tv-tower&amp;sp=tvprogram
 
 Parsování: `$page = tv-tower` , `$page1 = tvprogram`
 
-Soubor pro zpracování: _tv_tower/admin/tvtower.php_
+Soubor pro zpracování: [_tv_tower/admin/tvtower.php_](https://github.com/BluesatKV/CMS-ENVO/blob/master/plugins/tv_tower/admin/tvtower.php)
 
 Case 'tvprogram':
 
@@ -119,7 +167,7 @@ $plugin_template = 'plugins/tv_tower/admin/template/tt_program.php';
 Zpracování je na základě parsování URL adresy a následného zpracování přes `case`
 
 1. CMS parsuje url adresu a jednotlivé hodnoty uloží do proměných `$page, $page1, $page2, $page3, $page4, $page5, $page6`
-2. Na základě hodnoty v proměných dochází ke zpracování. Hlavní soubor pro zpracování je '_tv_tower/tvtower.php_'
+2. Na základě hodnoty v proměných dochází ke zpracování. Hlavní soubor pro zpracování je [_tv_tower/tvtower.php_](https://github.com/BluesatKV/CMS-ENVO/blob/master/plugins/tv_tower/tvtower.php)
 
 **Příklad**
 
@@ -127,7 +175,7 @@ URL: index.php?p=tv-tower&amp;sp=wizard NEBO /tv-tower/wizard
 
 Parsování: `$page = tv-tower` , `$page1 = wizard`
 
-Soubor pro zpracování: _tv_tower/tvtower.php_
+Soubor pro zpracování: [_tv_tower/tvtower.php_](https://github.com/BluesatKV/CMS-ENVO/blob/master/plugins/tv_tower/tvtower.php)
 
 Case 'wizard':
 
