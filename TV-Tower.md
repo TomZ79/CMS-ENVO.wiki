@@ -227,3 +227,10 @@ Fronted výstup používá i načtení hodnot do proměných pro všechny strán
 ```
 
 Takže stránka 'wizard' získává data jak pro všechny stránky tak i z `case`
+
+## TISKOVÉ VÝSTUPY Z PLUGINU
+Tiskové výstupy z pluginu zajišťuje php plugin **mPDF** . Hlavní složka pro případné ukládání exportovaných souborů je [**/_files/export**](https://github.com/BluesatKV/CMS-ENVO/tree/master/_files/export). 
+
+PDF využívá následující výstupy:
+
+* 
